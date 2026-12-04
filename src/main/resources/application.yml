@@ -2,7 +2,7 @@ spring:
   application:
     name: employee-api
   config:
-    import: optional:file.env[.properties]
+    import: optional:file:.env[.properties]
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:3306/employees_db
     username: ${DB_USER}
