@@ -1,8 +1,13 @@
 spring:
-  datsource:
-    url: jdbc:h2:mem:employees_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+  datasource:
+    url: jdbc:h2:mem:employees_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     username: sa
     password: ""
+  security:
+    user:
+      # Test-only login
+      name: test-user
+      password: test-password
   jpa:
     hibernate:
       ddl-auto: create-drop

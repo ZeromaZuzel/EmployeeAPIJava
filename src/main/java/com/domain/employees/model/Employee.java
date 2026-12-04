@@ -10,7 +10,6 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "employees")
-@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @ToString
@@ -38,6 +37,8 @@ public class Employee {
     @Column(name = "gender", nullable = false, length = 20)
     private Gender gender;
 
+    // Exclude to keep personal data out of logs.
+    @ToString.Exclude
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 

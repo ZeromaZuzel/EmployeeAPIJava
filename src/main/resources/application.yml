@@ -1,16 +1,32 @@
 spring:
   application:
     name: employee-api
-  config:
     import: optional:file:.env[.properties]
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:3306/employees_db
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+  security:
+    user:
+      # Basic auth user for API calls with Basic HTTP.
+      name: ${API_USER}
+      password: ${API_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          # Uniform timestamps in UTC
+          time_zone: UTC
+
+server:
+  error:
+    include-stacktrace: never
+    include-exception: false
+    include-message: never
+    include-binding-errors: never
 
 logging:
   level:
