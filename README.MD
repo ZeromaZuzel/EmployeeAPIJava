@@ -11,6 +11,7 @@ REST API for managing employees, built with Spring Boot and MySQL.
 - H2 2.1.214 (tests only)
 - springdoc-openapi 1.8.0
 - JUnit 5.8.2 and Mockito 4.5.1
+- Lombok 1.18.30
 
 ## Requirements
 
@@ -55,7 +56,9 @@ cp .env.example .env
 - `DB_USER`: application database user. Used by MySQL and the app.
 - `DB_PASSWORD`: password for `DB_USER`. Used by MySQL and the app.
 - `DB_ROOT_PASSWORD`: MySQL root password. Used by MySQL only.
-- `DB_HOST`: database host, optional. Defaults to `localhost`.
+- `API_USER`: user name for calling the API with HTTP Basic. Used by the app.
+- `API_PASSWORD`: password for `API_USER`. Used by the app.
+- `DB_HOST`: database host, optional. Defaults to `localhost`. 
 
 Docker Compose reads `.env` from `application.yml`
 
