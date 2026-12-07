@@ -9,7 +9,7 @@ import java.time.LocalDate;
 
 public record EmployeeResponse (
     Long id,
-    String firsName,
+    String firstName,
     String secondName,
     String firstSurname,
     String secondSurname,

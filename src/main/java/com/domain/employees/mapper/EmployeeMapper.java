@@ -55,7 +55,7 @@ public class EmployeeMapper {
                 calculateAge(employee.getBirthDate()),
                 employee.getRole(),
                 employee.isActive(),
-                employee.getCreatedOn());
+                employee.getCreatedOn()
         );
     }
 

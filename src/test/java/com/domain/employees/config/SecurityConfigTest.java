@@ -35,9 +35,8 @@ public class SecurityConfigTest {
 
     @Test
     void requestWithLoginPassesSecurity() throws Exception {
-        // 404 until the employee endpoints exist: security let the request through
         mockMvc.perform(get("/employees").with(httpBasic("test-user", "test-password")))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
     }
 
     @Test

@@ -21,6 +21,11 @@ public class EmployeeController {
 
     private final EmployeeService employeeService;
 
+    @GetMapping
+    public List<EmployeeResponse> findAll() {
+        return employeeService.findAll();
+    }
+
     @GetMapping("/{id}")
     public EmployeeResponse findById(@PathVariable Long id) {
         return employeeService.findById(id);
