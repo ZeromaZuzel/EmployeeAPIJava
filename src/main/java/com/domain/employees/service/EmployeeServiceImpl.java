@@ -41,12 +41,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @Transactional
     public EmployeeResponse create(EmployeeRequest request) {
         Employee savedEmployee = employeeRepository.save(employeeMapper.toEntity(request));
         return employeeMapper.toResponse(savedEmployee);
     }
 
     @Override
+    @Transactional
     public EmployeeResponse update(Long id, EmployeeRequest request) {
         Employee employee = getEmployee(id);
         employeeMapper.updateEntity(employee, request);
@@ -54,6 +56,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         employeeRepository.delete(getEmployee(id));
     }
